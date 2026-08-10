@@ -1,5 +1,5 @@
 @mixin generic-container(
-    $padding,
+    $padding: 16px,
     $border-radius: var(--mat-sys-corner-medium),
 ) {
     padding: $padding;
