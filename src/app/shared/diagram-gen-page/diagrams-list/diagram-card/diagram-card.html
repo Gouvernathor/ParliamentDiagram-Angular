@@ -49,13 +49,116 @@
             <p>I understand that images uploaded for private use can be deleted without notice and can lead to my username being blocked.</p>
         </div>
 
+        @let uploadMode = this.uploadMode();
         <button class="uploadButton" matButton="filled"
-            [disabled]="!(sessionService.isLoggedIn() && !isUploading())"
+            [disabled]="!uploadMode.canUpload"
             [disabledInteractive]="true"
-            [matTooltip]="sessionService.isLoggedIn() ? null : 'You must log in before doing that'"
-            (click)="(sessionService.isLoggedIn() && !isUploading()) && uploadDiagram()"
+            [matTooltip]="uploadMode.tooltip ?? null"
+            (click)="uploadDiagram()"
         >
-            Upload
+            @if (isUploading()) {
+                <mat-spinner [diameter]="20" />
+            } @else if (uploadMode.ignorewarnings) {
+                Ignore warnings and retry upload
+            } @else {
+                Upload
+            }
         </button>
+
+        @let result = this.result();
+        @if (result) {
+            @if (result.success) {
+                <p class="success">Image successfully uploaded on <a [href]="result.href">Commons</a>.</p>
+            } @else {
+                @if ("errors" in result.messages) {
+                    @for (errorMessage of result.messages.errors; track $index) {
+                        <p class="error">{{ errorMessage }}</p>
+                    }
+                    <p>Please raise an issue on the issue tracker if the error(s) seem internal to ParliamentDiagram.</p>
+                } @else {
+                    @for (message of result.messages; track $index) {
+                        @switch (message.kind) {
+                            @case ("badfilename") {
+                                <p class="error"><samp>{{ message.badfilename }}</samp> is not a valid filename for Wikimedia Commons. You can retry with a different one.</p>
+                            }
+
+                            @case ("exists") {
+                                <div class="error">
+                                    @if (message.identical) {
+                                        <p>The file <a [href]="message.href">{{ message.filename }}</a> already exists on Commons, with the same contents.</p>
+                                    } @else {
+                                        <p>A file named <a [href]="message.href">{{ message.filename }}</a> already exists on Commons.</p>
+                                        @if (message.nDupVersions === 1) {
+                                            <p>One older version of that file is identical to this diagram.</p>
+                                        } @else if (message.nDupVersions) {
+                                            <p>{{message.nDupVersions}} older versions of that file are identical to this diagram.</p>
+                                        }
+                                        <p>
+                                            @if (message.isDefault) {
+                                                This is a testing file, which you can try to overwrite.
+                                            } @else if (message.nDupVersions) {
+                                                If you are sure that you want to return that file to that version, you can try to overwrite it.
+                                            } @else {
+                                                If you are sure that you want to overwrite that file, you can try to overwrite it.
+                                            }
+                                        </p>
+                                        <p>Commons usually does not allow to do that, depending on your user rights. In any case, if you abuse this feature, you will be blocked.</p>
+                                    }
+                                </div>
+                            }
+
+                            @case ("was-deleted") {
+                                <div class="error">
+                                    <p>A file named <samp>{{ message.filename }}</samp> existed in the past but has been deleted since.</p>
+                                    <p>Commons may or may not allow you to recreate one with the same name, depending on your user rights. In any case, if you abuse this feature, you will be blocked.</p>
+                                </div>
+                            }
+
+                            @case ("duplicate") {
+                                <div class="error">
+                                    @if (message.archived) {
+                                        <p>
+                                            A file with the same contents
+                                            @if (message.filename) {
+                                                , named <samp>{{ message.filename }}</samp>,
+                                            }
+                                            has existed on Commons in the past, but has since been archived or deleted.
+                                        </p>
+                                        @if (!message.filename) {
+                                            <p>Your account is not authorized to know the name of that past file.</p>
+                                        }
+                                        <p>You can try to resurrect it under the name you chose.If you abuse this feature, you will be blocked.</p>
+                                    } @else {
+                                        @if (message.files.length > 1) {
+                                            <p>Several files already exist on Commons, with the same contents:</p>
+                                            <ul>
+                                                @for (file of message.files; track file.filename) {
+                                                    <li><a [href]="file.href">{{ file.filename }}</a></li>
+                                                }
+                                            </ul>
+                                        } @else {
+                                            @let file = message.files[0];
+                                            <p>A file named <a [href]="file.href">{{ file.filename }}</a> already exists on Commons, with the same contents.</p>
+                                        }
+                                        <p>You can try to upload another copy. If you abuse this feature, you will be blocked.</p>
+                                    }
+                                </div>
+                            }
+
+                            <!-- @case ("unknown") -->
+                            @default {
+                                <div class="error">
+                                    <p>An unknown warning has been returned by Wikimedia Commons : "<samp>{{ message.key }}</samp>" with value "<samp>{{ message.value }}</samp>"</p>
+                                    <p>Please report this to the ParliamentDiagram issue tracker.</p>
+                                    @if (result.retryIgnoreWarnings) {
+                                        <p>You can retry to upload while ignoring this warning, at your own risk.</p>
+                                    }
+                                </div>
+                            }
+                        }
+                    }
+                }
+            }
+        }
     </mat-expansion-panel>
 }

@@ -134,6 +134,7 @@ interface UploadSuccessResult {
         filename: string;
         result: "Success";
         imageinfo: {
+            descriptionurl: string;
             url: string;
             // …
         };
@@ -143,16 +144,43 @@ interface UploadSuccessResult {
 interface UploadWarningResult {
     upload: {
         result: "Warning";
-        warnings: {
-        //     exists: string;
-        //     "was-deleted": string;
-        //     duplicate: string;
-        //     "duplicate-archive": string;
-        //     badfilename: string;
-        // } & {
-            [k in string]?: string;
-        };
+        warnings: Warnings;
         filekey?: string;
         sessionkey?: string;
     };
+}
+
+export type Warnings = {
+    /** The (bad) submitted filename */
+    badfilename?: string;
+
+    /** The filename of the existing file that is identical to the proposed file */
+    exists?: string;
+    /**
+     * Whether the submitted file is identical to the existing one,
+     * or the timestamp of the last modification of the file.
+     */
+    nochange?: true|TimeStampObj;
+    /** A possible alias to "nochange" (found in the documentation) */
+    "no-change"?: unknown;
+    /**
+     * The timestamps of older versions of the file mentioned in "exists",
+     * versions that are identical to the proposed file
+     */
+    duplicateversions?: TimeStampObj[];
+
+    /** The filename of an identical file that was deleted */
+    "was-deleted"?: string;
+
+    /** A list of existing filenames of identical files */
+    duplicate?: string[];
+
+    /** The filename of an archived identical file, or the empty string for security reasons */
+    "duplicate-archive"?: string;
+} & {
+    [k in string]?: unknown;
+};
+
+interface TimeStampObj {
+    timestamp: string;
 }

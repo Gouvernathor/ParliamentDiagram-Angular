@@ -1,4 +1,5 @@
 @use '@angular/material' as mat;
+@use '../../../common-style.scss' as common;
 
 :host {
     display: block;
@@ -36,6 +37,12 @@
     }
 }
 
-.uploadButton {
+// warning-notice is the first element that needs a gap under it,
+// doing better would need a direct container around the contents of the expansion panel
+.warning-notice ~ * {
     margin-block-start: 16px;
+}
+
+.error {
+    @include common.error-container;
 }
