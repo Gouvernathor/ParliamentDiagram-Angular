@@ -1,6 +1,6 @@
-import { Component, computed, effect, inject, signal } from "@angular/core";
 import { PercentPipe } from "@angular/common";
-import { applyEach, form, max, min, minLength, validate, FormField, disabled } from "@angular/forms/signals";
+import { Component, computed, effect, inject, signal } from "@angular/core";
+import { FormField, applyEach, disabled, form, max, min, minLength, validate } from "@angular/forms/signals";
 import { MatButtonToggleModule } from "@angular/material/button-toggle";
 import { MatCheckboxModule } from "@angular/material/checkbox";
 import { MatExpansionModule } from "@angular/material/expansion";
@@ -8,15 +8,16 @@ import { MatInputModule } from "@angular/material/input";
 import { MatRadioModule } from "@angular/material/radio";
 import { MatSelectModule } from "@angular/material/select";
 import { MatSliderModule } from "@angular/material/slider";
-import { validateIsInteger } from "../shared/validation";
-import { StandardPage } from "../shared/standard-page/standard-page";
+import { ColorInput } from "../shared/color-input";
 import { Contents } from "../shared/contents.directive";
+import { StandardPage } from "../shared/standard-page/standard-page";
+import { validateIsInteger } from "../shared/validation";
 import { CalculatorData, CalculatorService } from "./calculator.service";
 import { Preset, presets } from "./presets";
 
 @Component({
     imports: [
-        StandardPage, Contents,
+        StandardPage, Contents, ColorInput,
         FormField, PercentPipe,
         MatButtonToggleModule, MatCheckboxModule, MatExpansionModule, MatInputModule, MatRadioModule, MatSelectModule, MatSliderModule,
     ],

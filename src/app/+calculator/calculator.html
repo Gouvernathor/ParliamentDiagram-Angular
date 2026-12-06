@@ -106,13 +106,31 @@
     }
 
     <div class="partygrid">
+        @let editable = form.editPartyList().value();
         @for (party of form.parties; track party) {
             @let value = party().value();
-            <div class="party" [style.--party-color]="value.color">
-                <p class="partyname">{{value.name}}</p>
-                <p>{{value.nSeats}} seat{{value.nSeats > 1 ? "s" : ""}} ({{ value.nSeats/totalNSeats() | percent:'1.0-1' }})</p>
+            <div class="party" [class.editable]="editable" [style.--party-color]="value.color">
+                @if (editable) {
+                    <div class="namecolor">
+                        <mat-form-field>
+                            <mat-label>Party name</mat-label>
+                            <input matInput [formField]="party.name" />
+                        </mat-form-field>
 
-                <!-- TODO make the 3 values above editable if editPartyList -->
+                        <color-input
+                            [value]="party.color().value()"
+                            (valueChange)="party.color().value.set($event)"
+                        />
+                    </div>
+
+                    <mat-form-field>
+                        <mat-label>Seats</mat-label>
+                        <input matInput type="number" [formField]="party.nSeats" />
+                    </mat-form-field>
+                } @else {
+                    <p class="partyname">{{value.name}}</p>
+                    <p>{{value.nSeats}} seat{{value.nSeats > 1 ? "s" : ""}} ({{ value.nSeats/totalNSeats() | percent:'1.0-1' }})</p>
+                }
 
                 <mat-button-toggle-group
                     aria-label="Whole party voting position"

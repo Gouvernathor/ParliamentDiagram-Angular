@@ -65,5 +65,17 @@ mat-slider {
             background-color: var(--party-color);
             color: contrast-color(var(--party-color));
         }
+
+        &.editable {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+
+            .namecolor {
+                display: flex;
+                flex-direction: row;
+                gap: 1rem;
+            }
+        }
     }
 }
