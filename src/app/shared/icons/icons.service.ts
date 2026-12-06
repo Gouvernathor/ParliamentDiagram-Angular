@@ -11,7 +11,7 @@ const icons = [
     ["light_mode", lightMode],
     ["dark_mode", darkMode],
 ] as const;
-export type IconName = typeof icons[number][0];
+type IconName = typeof icons[number][0];
 
 @Service()
 export class IconsService {
