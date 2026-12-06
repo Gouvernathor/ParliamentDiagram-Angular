@@ -125,7 +125,10 @@
 
                     <mat-form-field>
                         <mat-label>Seats</mat-label>
-                        <input matInput type="number" [formField]="party.nSeats" />
+                        <input matInput type="number" [formField]="party.nSeats" (change)="[
+                            party.nYea().value.set(0),
+                            party.nNay().value.set(0),
+                        ]" />
                     </mat-form-field>
                 } @else {
                     <p class="partyname">{{value.name}}</p>
@@ -139,19 +142,22 @@
                         [checked]="value.nSeats === value.nYea"
                         (change)="[
                             party.nYea().value.set(value.nSeats),
-                            party.nNay().value.set(0)]"
+                            party.nNay().value.set(0),
+                        ]"
                     >For</mat-button-toggle>
                     <mat-button-toggle
                         [checked]="value.nYea + value.nNay === 0"
                         (change)="[
                             party.nYea().value.set(0),
-                            party.nNay().value.set(0)]"
+                            party.nNay().value.set(0),
+                        ]"
                     >Abstain</mat-button-toggle>
                     <mat-button-toggle
                         [checked]="value.nSeats === value.nNay"
                         (change)="[
                             party.nYea().value.set(0),
-                            party.nNay().value.set(value.nSeats)]"
+                            party.nNay().value.set(value.nSeats),
+                        ]"
                     >Against</mat-button-toggle>
                 </mat-button-toggle-group>
 
