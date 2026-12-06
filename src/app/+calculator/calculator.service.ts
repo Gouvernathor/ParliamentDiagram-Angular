@@ -1,6 +1,6 @@
 import { Service } from "@angular/core";
-import { getSVGFromAttribution, GetSVGFromAttributionOptions, SeatData } from "@parliamentarch/svg";
 import { FieldState } from "@angular/forms/signals";
+import { getSVGFromAttribution, GetSVGFromAttributionOptions, SeatData } from "@parliamentarch/svg";
 import { Writeable } from "../shared/utils/types";
 import { Party as PresetParty } from "./presets";
 
