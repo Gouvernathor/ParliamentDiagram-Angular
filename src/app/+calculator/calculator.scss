@@ -1,5 +1,5 @@
-@use '@angular/material' as mat;
-@use "../shared/common-style.scss" as *;
+@use "@angular/material" as mat;
+@use "../shared/common-style.scss" as common;
 
 .options-expansion {
     @include mat.expansion-overrides((
@@ -15,7 +15,7 @@ mat-slider {
     background-color: var(--mat-sys-surface-container-high);
     color: var(--mat-sys-on-surface-container-high);
 
-    @include generic-container;
+    @include common.generic-container;
 
     .majorityChoiceRadioGroup {
         display: flex;
@@ -28,18 +28,18 @@ mat-slider {
     background-color: var(--mat-sys-surface-variant);
     color: var(--mat-sys-on-surface-variant);
 
-    @include text-container;
+    @include common.text-container;
 }
 
 .errorcontainer {
-    @include error-container;
+    @include common.error-container;
 }
 
 .partygrid {
     background-color: var(--mat-sys-surface-container-low);
     color: var(--mat-sys-on-surface-container-low);
 
-    @include generic-container;
+    @include common.generic-container;
 
     display: grid;
     grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
@@ -49,7 +49,7 @@ mat-slider {
         background-color: var(--mat-sys-surface-container-high);
         color: var(--mat-sys-on-surface-container-high);
 
-        @include generic-container;
+        @include common.generic-container;
 
         flex: 1 1 auto;
 
