@@ -21,5 +21,5 @@ export class IconsService {
     public readonly iconNames = Object.fromEntries(icons.map(([iconName, iconContent]) => {
         this.iconRegistry.addSvgIconLiteral(iconName, this.sanitizer.bypassSecurityTrustHtml(iconContent));
         return [ iconName, iconName ];
-    })) as Record<IconName, IconName>;
+    })) as Readonly<Record<IconName, IconName>>;
 }
