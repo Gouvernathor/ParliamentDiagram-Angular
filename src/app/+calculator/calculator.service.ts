@@ -148,7 +148,7 @@ export class CalculatorService {
         const line: Writeable<GetSVGFromAttributionOptions["majorityLines"][number]> = {
             // TODO (maybe)
             // data,
-            // color,
+            color: "red", // temporary
             // width,
             // dasharray,
 
