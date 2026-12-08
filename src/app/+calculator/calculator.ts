@@ -12,7 +12,7 @@ import { ColorInput } from "../shared/color-input";
 import { Contents } from "../shared/contents.directive";
 import { StandardPage } from "../shared/standard-page/standard-page";
 import { validateIsInteger } from "../shared/validation";
-import { CalculatorData, CalculatorService } from "./calculator.service";
+import { CalculatorData, CalculatorService, type Party } from "./calculator.service";
 import { Preset, presets } from "./presets";
 
 @Component({
@@ -134,5 +134,15 @@ export class CalculatorPage {
         this.form.editPartyList().value.set(false);
         this.form.useMajorityRatio().value.set(true);
         this.form.majorityThreshold().value.set(null);
+    }
+
+    protected isPartyFor(value: Party): boolean {
+        return value.nSeats > 0 && (value.nSeats === value.nYea);
+    }
+    protected isPartyAbstain(value: Party): boolean {
+        return value.nSeats > 0 && (value.nYea + value.nNay === 0);
+    }
+    protected isPartyAgainst(value: Party): boolean {
+        return value.nSeats > 0 && (value.nSeats === value.nNay);
     }
 }

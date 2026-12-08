@@ -141,21 +141,21 @@
                     aria-label="Whole party voting position"
                 >
                     <mat-button-toggle
-                        [checked]="value.nSeats === value.nYea"
+                        [checked]="isPartyFor(value)"
                         (change)="[
                             party.nYea().value.set(value.nSeats),
                             party.nNay().value.set(0),
                         ]"
                     >For</mat-button-toggle>
                     <mat-button-toggle
-                        [checked]="value.nYea + value.nNay === 0"
+                        [checked]="isPartyAbstain(value)"
                         (change)="[
                             party.nYea().value.set(0),
                             party.nNay().value.set(0),
                         ]"
                     >Abstain</mat-button-toggle>
                     <mat-button-toggle
-                        [checked]="value.nSeats === value.nNay"
+                        [checked]="isPartyAgainst(value)"
                         (change)="[
                             party.nYea().value.set(0),
                             party.nNay().value.set(value.nSeats),
