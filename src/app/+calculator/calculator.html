@@ -163,6 +163,13 @@
                     >Against</mat-button-toggle>
                 </mat-button-toggle-group>
 
+                <mat-slider showTickMarks [min]="0" [max]="value.nSeats" [step]="1" [discrete]="true">
+                    <input matSliderStartThumb [formField]="party.nYea" />
+                    <input matSliderEndThumb
+                        [value]="value.nSeats - value.nNay"
+                        (input)="party.nNay().value.set(value.nSeats - $event.target.valueAsNumber)"
+                    />
+                </mat-slider>
                 <!-- TODO
                 a double slider, green on the left, red on the right, and grey in the middle (with patterns if possible)
                     custom handles, one draggable on the top, the other rotated 180° and draggable on the bottom
